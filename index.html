@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Hug Day 🤗</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:#ffd6e8;
+    overflow:hidden;
+}
+
+/* Floating Hearts */
+.heart{
+    position:fixed;
+    top:0;
+    font-size:20px;
+    animation:float 6s linear infinite;
+    pointer-events:none;
+    z-index:1000;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh) scale(1);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-10vh) scale(1.5);
+        opacity:0;
+    }
+}
+
+/* Glowing Name */
+.glowName{
+    font-weight:bold;
+    font-size:26px;
+    color:#ff2e63;
+    text-shadow:0 0 5px #ff8fab, 0 0 15px #ff4d88;
+    animation:glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+    from{ text-shadow:0 0 5px #ff8fab;}
+    to{ text-shadow:0 0 20px #ff2e63;}
+}
+
+.page{
+    width:100%;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+    box-sizing:border-box;
+}
+
+h1{
+    color:#ff2e63;
+}
+
+p{
+    max-width:600px;
+    font-size:18px;
+    color:#333;
+    min-height:80px;
+}
+
+button{
+    padding:10px 20px;
+    margin:10px;
+    font-size:16px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.yes{
+    background:#ff2e63;
+    color:white;
+}
+
+.no{
+    background:#555;
+    color:white;
+    position:relative;
+}
+
+/* Virtual Hug Screen */
+#hugScreen{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:#ffc2d1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    font-size:30px;
+    color:#ff2e63;
+    transform:scale(0);
+    transition:0.5s;
+    z-index:2000;
+}
+
+#hugScreen.active{
+    transform:scale(1);
+}
+
+.bigHug{
+    font-size:80px;
+    animation:hugBeat 1s infinite;
+}
+
+@keyframes hugBeat{
+    0%{ transform:scale(1);}
+    50%{ transform:scale(1.2);}
+    100%{ transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+    <h1>Happy Hug Day 🤗</h1>
+    <p id="typing1"></p>
+
+    <p><strong>Will you celebrate it with me? 💕</strong></p>
+
+    <div>
+        <button class="yes" onclick="openPage()">Yes 💖</button>
+        <button class="no" id="noBtn" onmouseover="moveButton()">No 😜</button>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2" style="display:none;">
+    <h1>Hey My Cutie Pie 🥰</h1>
+    <p id="typing2"></p>
+
+    <br>
+    <button class="yes" onclick="virtualHug()" style="display:none;" id="hugBtn">
+        Send Me a Hug 🤗
+    </button>
+</div>
+
+<!-- FINAL HUG SCREEN -->
+<div id="hugScreen">
+    <div class="bigHug">🤗💞🤗</div>
+    <p>Virtual Hug Sent Successfully 💖</p>
+</div>
+
+<script>
+
+const text1 = "Hey Miss <span class='glowName'>Purnota Majumder</span> 🌸 We just met… but I’ve honestly started liking you a lot. I just want to celebrate this Hug Day with you.";
+const text2 = "You are so cute. Every time I see your pictures, my heart just starts melting ❤️ Whenever we talk, I really like your company. I know we just met, but I just want to celebrate this Hug Day with you. Happy Hug Day my cutie 🤗💖";
+
+/* Typing Effect */
+function typeEffect(text, elementId, speed, callback){
+    let i = 0;
+    function typing(){
+        if(i <= text.length){
+            document.getElementById(elementId).innerHTML = text.substring(0,i);
+            i++;
+            setTimeout(typing, speed);
+        } else if(callback){
+            callback();
+        }
+    }
+    typing();
+}
+
+typeEffect(text1,"typing1",40);
+
+/* Move No Button */
+function moveButton(){
+    const button = document.getElementById("noBtn");
+    const x = Math.floor(Math.random()*300)-150;
+    const y = Math.floor(Math.random()*300)-150;
+    button.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+/* Page Switch */
+function openPage(){
+    document.getElementById("page1").style.display="none";
+    document.getElementById("page2").style.display="flex";
+
+    typeEffect(text2,"typing2",40,()=>{
+        document.getElementById("hugBtn").style.display="inline-block";
+    });
+}
+
+/* Floating Hearts */
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="🩷";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(Math.random()*3+3)+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+}
+setInterval(createHeart,500);
+
+/* Final Virtual Hug */
+function virtualHug(){
+    document.getElementById("hugScreen").classList.add("active");
+    for(let i=0;i<25;i++){ createHeart(); }
+}
+
+</script>
+
+</body>
+</html>
